@@ -147,6 +147,7 @@ button.btn-primary {
 
 .btn-primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
+  color: var(--color-inverse);
   box-shadow: var(--shadow-md);
 }
 

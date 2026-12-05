@@ -22,6 +22,7 @@ import { AuthService } from '../services/auth.service';
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Startseite</a>
           <a routerLink="/aktuelles" routerLinkActive="active">Aktuelles</a>
           <a routerLink="/kontakt" routerLinkActive="active">Kontakt</a>
+          <a routerLink="/anmeldung" routerLinkActive="active" class="btn btn-primary">Mitglied werden</a>
           @if (!isLoggedIn()) {
             <a routerLink="/login" class="btn btn-primary">Login</a>
           } @else {

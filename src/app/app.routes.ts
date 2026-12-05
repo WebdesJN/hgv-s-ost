@@ -3,6 +3,7 @@ import { HomeComponent } from './pages/home.component';
 import { NewsListComponent } from './pages/news-list.component';
 import { NewsDetailComponent } from './pages/news-detail.component';
 import { KontaktComponent } from './pages/kontakt.component';
+import { AnmeldungComponent } from './pages/anmeldung.component';
 import { LoginComponent } from './components/login.component';
 import { authGuard } from './guards/auth.guard';
 import { AdminDashboardComponent } from './pages/admin/admin-dashboard.component';
@@ -16,6 +17,7 @@ export const routes: Routes = [
   { path: 'aktuelles', component: NewsListComponent },
   { path: 'aktuelles/:id', component: NewsDetailComponent },
   { path: 'kontakt', component: KontaktComponent },
+  { path: 'anmeldung', component: AnmeldungComponent },
   { path: 'login', component: LoginComponent },
 
   // Admin-Bereich (geschützt)
