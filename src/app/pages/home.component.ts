@@ -27,7 +27,7 @@ import { NewsItem } from '../models/news.model';
         <div class="feature-icon">🏪</div>
         <h3>Mitglieder-Verzeichnis</h3>
         <p>Alle HGV-Mitglieder, Ärzte, Gastronomie & Co. (Demo-Platzhalter).</p>
-        <a routerLink="/aktuelles" class="feature-link">Zum Verzeichnis →</a>
+        <a routerLink="/mitglieder" class="feature-link">Zum Verzeichnis →</a>
       </div>
       <div class="feature-card">
         <div class="feature-icon">📄</div>
@@ -75,7 +75,10 @@ import { NewsItem } from '../models/news.model';
   `,
   styles: [`
     .hero {
-      background: linear-gradient(135deg, var(--color-primary) 0%, #115e59 100%);
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.85) 0%, rgba(17, 94, 89, 0.85) 100%), url('/donnawetta-stuttgart-east-506170_1920.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       color: var(--color-inverse);
       border-radius: var(--radius-lg);
       padding: var(--space-2xl) var(--space-lg);

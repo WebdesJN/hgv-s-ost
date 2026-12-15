@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-anmeldung',
@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
   styles: [
     `
       .anmeldung-section {
-        max-width: 700px;
+        max-width: 900px;
         margin: 0 auto;
         padding: var(--space-lg) 0;
       }
@@ -25,36 +25,36 @@ import { Component } from '@angular/core';
         color: var(--color-text-muted);
         font-size: 1rem;
       }
-      .anmeldung-form {
+      .form-card {
         background: var(--color-surface);
         border: 1px solid var(--color-border);
         border-radius: var(--radius-lg);
         padding: var(--space-xl);
-        box-shadow: var(--shadow-sm);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
+        box-shadow: var(--shadow-md);
+        margin-bottom: var(--space-lg);
       }
       .form-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: 1fr 1fr;
         gap: var(--space-md);
       }
-      .form-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375rem;
+      @media (max-width: 640px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
       }
-      .form-group.full {
+      .form-group {
+        margin-bottom: var(--space-md);
+      }
+      .form-group.full-width {
         grid-column: 1 / -1;
       }
       label {
+        display: block;
+        margin-bottom: 0.5rem;
         font-size: 0.9rem;
         font-weight: 600;
         color: var(--color-text);
-      }
-      .required {
-        color: var(--color-error);
       }
       input,
       select,
@@ -68,6 +68,7 @@ import { Component } from '@angular/core';
         background: var(--color-surface);
         color: var(--color-text);
         transition: var(--transition);
+        box-sizing: border-box;
       }
       input:focus,
       select:focus,
@@ -76,25 +77,99 @@ import { Component } from '@angular/core';
         border-color: var(--color-primary);
         box-shadow: 0 0 0 3px var(--color-primary-light);
       }
-      textarea {
-        resize: vertical;
-        min-height: 100px;
+      .radio-group {
+        display: flex;
+        gap: var(--space-md);
+        margin-bottom: var(--space-md);
       }
-      .form-hinweis {
+      .radio-group label {
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 0.95rem;
+      }
+      .checkbox-item {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        margin-bottom: var(--space-md);
+      }
+      .checkbox-item input[type="checkbox"] {
+        width: auto;
+        margin-top: 0.15rem;
+      }
+      .checkbox-item label {
+        margin-bottom: 0;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: 0.85rem 1.75rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        color: var(--color-text);
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        font-family: inherit;
+      }
+      .btn:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+      .btn-primary {
+        background: var(--color-primary);
+        color: var(--color-inverse);
+        border-color: var(--color-primary);
+      }
+      .btn-primary:hover {
+        background: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+      }
+      .btn-secondary {
+        background: var(--color-surface);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+      }
+      .btn-secondary:hover {
+        background: var(--color-surface-hover);
+        border-color: var(--color-border-hover);
+      }
+      .actions {
+        display: flex;
+        gap: var(--space-md);
+        justify-content: flex-end;
+        margin-top: var(--space-lg);
+        flex-wrap: wrap;
+      }
+      .hinweis-box {
         background: var(--color-warning-bg);
         border: 1px solid var(--color-warning);
         border-radius: var(--radius-md);
         padding: var(--space-sm) var(--space-md);
-        margin-top: var(--space-sm);
+        margin-top: var(--space-md);
       }
-      .form-hinweis p {
-        margin: 0;
-        font-size: 0.9rem;
+      .hinweis-box p {
+        margin: 0 0 var(--space-xs);
+        font-size: 0.95rem;
         color: var(--color-text);
       }
-      button.btn-primary {
-        width: fit-content;
-        margin-top: var(--space-sm);
+      .hinweis-box p:last-child {
+        margin: 0;
+      }
+      .success-message {
+        background: var(--color-success-bg);
+        border: 1px solid var(--color-success);
+        border-radius: var(--radius-md);
+        padding: var(--space-md);
+        margin-top: var(--space-md);
+        color: var(--color-success);
+        font-size: 0.95rem;
       }
     `,
   ],
@@ -105,117 +180,221 @@ import { Component } from '@angular/core';
         <p class="subtitle">Anmeldung beim HGV Stuttgart Ost e.V.</p>
       </div>
 
-      <form class="anmeldung-form" (submit)="onSubmit($event)">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="vorname">Vorname <span class="required">*</span></label>
-            <input type="text" id="vorname" name="vorname" required />
-          </div>
-          <div class="form-group">
-            <label for="nachname"
-              >Nachname <span class="required">*</span></label
-            >
-            <input type="text" id="nachname" name="nachname" required />
-          </div>
-          <div class="form-group">
-            <label for="email"
-              >E-Mail-Adresse <span class="required">*</span></label
-            >
-            <input type="email" id="email" name="email" required />
-          </div>
-          <div class="form-group">
-            <label for="telefon">Telefon</label>
-            <input type="tel" id="telefon" name="telefon" />
-          </div>
-          <div class="form-group">
-            <label for="strasse">Straße & Hausnummer</label>
-            <input type="text" id="strasse" name="strasse" />
-          </div>
-          <div class="form-group">
-            <label for="plz">PLZ</label>
-            <input type="text" id="plz" name="plz" />
-          </div>
-          <div class="form-group">
-            <label for="ort">Ort</label>
-            <input type="text" id="ort" name="ort" />
-          </div>
-          <div class="form-group">
-            <label for="geburtsdatum">Geburtsdatum</label>
-            <input type="date" id="geburtsdatum" name="geburtsdatum" />
-          </div>
-          <div class="form-group">
-            <label for="mitgliedschaft">Art der Mitgliedschaft</label>
-            <select id="mitgliedschaft" name="mitgliedschaft">
-              <option value="Einzelperson">Einzelperson</option>
-              <option value="Familie">Familie</option>
-              <option value="Firma / Gewerbe">Firma / Gewerbe</option>
-              <option value="Fördermitglied">Fördermitglied</option>
-            </select>
-          </div>
+      @if (submitted) {
+        <div class="success-message">
+          <strong>Vielen Dank für Ihre Anmeldung!</strong> Ihre Daten wurden an uns übermittelt. Wir melden uns in Kürze bei Ihnen.
         </div>
+      } @else {
+        <form class="form-card" (submit)="onSubmit($event)">
 
-        <div class="form-group full">
-          <label for="nachricht">Nachricht / Bemerkungen</label>
-          <textarea id="nachricht" name="nachricht" rows="4"></textarea>
-        </div>
+          <div class="form-grid">
 
-        <div class="form-hinweis">
+            <div class="form-group">
+              <label for="mitgliedschaftsart">Mitgliedschaftsart *</label>
+              <select id="mitgliedschaftsart" name="mitgliedschaftsart" required>
+                <option value="">Bitte wählen</option>
+                <option value="privat">Privatperson</option>
+                <option value="firma">Firma / Gewerbe</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="titel">Titel</label>
+            <div class="form-group">
+              <label for="branche">Branche / Berufsbezeichnung</label>
+              <input id="branche" name="branche" type="text" placeholder="z. B. Arzt, Elektriker, Händler" />
+            </div>
+              <input id="titel" name="titel" type="text" placeholder="z. B. Dr., Dipl.-Ing." />
+            </div>
+
+            <div class="form-group">
+              <label for="vorname">Vorname *</label>
+              <input id="vorname" name="vorname" type="text" required placeholder="Max" />
+            </div>
+
+            <div class="form-group">
+              <label for="nachname">Nachname *</label>
+              <input id="nachname" name="nachname" type="text" required placeholder="Mustermann" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="firma">Firma / Unternehmen</label>
+              <input id="firma" name="firma" type="text" placeholder="nur bei Firmenmitgliedschaft" />
+            </div>
+
+            <div class="form-group">
+              <label for="strasse">Straße / Hausnummer *</label>
+              <input id="strasse" name="strasse" type="text" required placeholder="Musterstraße 1" />
+            </div>
+
+            <div class="form-group">
+              <label for="plz">PLZ *</label>
+              <input id="plz" name="plz" type="text" required placeholder="70184" />
+            </div>
+
+            <div class="form-group">
+              <label for="ort">Ort *</label>
+              <input id="ort" name="ort" type="text" required placeholder="Stuttgart" />
+            </div>
+
+            <div class="form-group">
+              <label for="geburtsdatum">Geburtsdatum</label>
+              <input id="geburtsdatum" name="geburtsdatum" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" placeholder="0711 1234567" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-Mail *</label>
+              <input id="email" name="email" type="email" required placeholder="max@example.de" />
+            </div>
+
+            <div class="form-group">
+              <label for="homepage">Homepage / Website</label>
+              <input id="homepage" name="homepage" type="url" placeholder="https://www.example.de" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="beitrag">Jährlicher Mitgliedsbeitrag *</label>
+              <select id="beitrag" name="beitrag" required>
+                <option value="">Bitte wählen</option>
+                <option value="90">90 € (Standard)</option>
+                <option value="45">45 € (Ermäßigt / Student)</option>
+                <option value="150">150 € (Fördermitgliedschaft Firma)</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label>Zahlungsart</label>
+              <div class="radio-group">
+                <label>
+                  <input type="radio" name="zahlungsart" value="lastschrift" checked />
+                  SEPA-Lastschrift
+                </label>
+                <label>
+                  <input type="radio" name="zahlungsart" value="ueberweisung" />
+                  Überweisung
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="iban">IBAN *</label>
+              <input id="iban" name="iban" type="text" required placeholder="DE89 3704 0044 0532 0130 00" />
+            </div>
+
+            <div class="form-group">
+              <label for="bic">BIC</label>
+              <input id="bic" name="bic" type="text" placeholder="COBADEFFXXX" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="kontoinhaber">Kontoinhaber</label>
+              <input id="kontoinhaber" name="kontoinhaber" type="text" placeholder="Max Mustermann" />
+            </div>
+
+            <div class="checkbox-item full-width">
+              <input type="checkbox" id="datenschutz" name="datenschutz" required />
+              <label for="datenschutz">
+                Ich habe die <a href="/datenschutz">Datenschutzbestimmungen</a> gelesen und bin einverstanden.
+              </label>
+            </div>
+
+            <div class="checkbox-item full-width">
+              <input type="checkbox" id="agb" name="agb" required />
+              <label for="agb">
+                Ich erkenne die <a href="/satzung">Satzung</a> des HGV Stuttgart Ost e.V. an.
+              </label>
+            </div>
+
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='/Hgv%20Beitritt-neu%2090%20Euro.pdf'">
+              📄 PDF-Vorlage herunterladen
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Antrag absenden →
+            </button>
+          </div>
+
+        </form>
+
+        <div class="hinweis-box">
           <p>
-            <strong>Hinweis:</strong> Mit Absenden wird Ihr
-            Standard-E-Mail-Programm geöffnet. Die Anmeldung wird als E-Mail an
-            <strong>info&#64;hgv-s-ost.de</strong> vorbereitet. Bitte prüfen Sie
-            die Inhalte und senden Sie die E-Mail ab.
+            <strong>Hinweis:</strong> Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einem
+            ausgefüllten Antrag. Senden Sie diesen bitte an
+            <strong>info&#64;hgv-s-ost.de</strong> oder geben Sie ihn im Verein ab.
+          </p>
+          <p>
+            Bei Fragen zur Mitgliedschaft helfen wir Ihnen gerne unter
+            <strong>info&#64;hgv-s-ost.de</strong> oder telefonisch unter <strong>0711 / 123 456</strong> weiter.
           </p>
         </div>
-
-        <button type="submit" class="btn btn-primary">
-          Anmeldung per E-Mail vorbereiten
-        </button>
-      </form>
+      }
     </section>
   `,
 })
 export class AnmeldungComponent {
+  submitted = false;
+
   onSubmit(event: Event): void {
     event.preventDefault();
 
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
 
-    const vorname = formData.get('vorname') as string;
-    const nachname = formData.get('nachname') as string;
-    const email = formData.get('email') as string;
-    const telefon = formData.get('telefon') as string;
-    const strasse = formData.get('strasse') as string;
-    const plz = formData.get('plz') as string;
-    const ort = formData.get('ort') as string;
-    const geburtsdatum = formData.get('geburtsdatum') as string;
-    const mitgliedschaft = formData.get('mitgliedschaft') as string;
-    const nachricht = formData.get('nachricht') as string;
+    const data: Record<string, string> = {};
+    for (const [key, value] of formData.entries()) {
+      data[key] = value as string;
+    }
 
-    const subject = `Vereinsanmeldung - ${vorname} ${nachname}`;
+    const lines: string[] = [];
+    lines.push('Mitgliedsantrag – HGV Stuttgart Ost e.V.');
+    lines.push('==============================');
+    lines.push('');
 
-    const body = [
-      'HGV Stuttgart Ost e.V. - Vereinsanmeldung',
-      '',
-      `Vorname: ${vorname}`,
-      `Nachname: ${nachname}`,
-      `E-Mail: ${email}`,
-      `Telefon: ${telefon || 'nicht angegeben'}`,
-      `Straße: ${strasse || 'nicht angegeben'}`,
-      `PLZ: ${plz || 'nicht angegeben'}`,
-      `Ort: ${ort || 'nicht angegeben'}`,
-      `Geburtsdatum: ${geburtsdatum || 'nicht angegeben'}`,
-      `Art der Mitgliedschaft: ${mitgliedschaft || 'nicht angegeben'}`,
-      '',
-      'Nachricht / Bemerkungen:',
-      nachricht || 'keine',
-      '',
-      '---',
-      'Diese E-Mail wurde über das Anmeldeformular auf hgv-s-ost.de generiert.',
-    ].join('%0A');
+    const labelMap: Record<string, string> = {
+      mitgliedschaftsart: 'Mitgliedschaftsart',
+      titel: 'Titel',
+      branche: 'Branche / Berufsbezeichnung',
+      vorname: 'Vorname',
+      nachname: 'Nachname',
+      firma: 'Firma',
+      strasse: 'Straße / Hausnummer',
+      plz: 'PLZ',
+      ort: 'Ort',
+      geburtsdatum: 'Geburtsdatum',
+      telefon: 'Telefon',
+      email: 'E-Mail',
+      homepage: 'Homepage / Website',
+      beitrag: 'Jährlicher Beitrag',
+      zahlungsart: 'Zahlungsart',
+      iban: 'IBAN',
+      bic: 'BIC',
+      kontoinhaber: 'Kontoinhaber',
+      datenschutz: 'Datenschutzbestimmungen',
+      agb: 'Satzung',
+    };
 
-    const mailtoLink = `mailto:info@hgv-s-ost.de?subject=${encodeURIComponent(subject)}&body=${body}`;
+    for (const [key, value] of Object.entries(data)) {
+      if (value) {
+        lines.push(`${labelMap[key] || key}: ${value}`);
+      }
+    }
+
+    lines.push('');
+    lines.push('Gesendet über die Website (Mitglied werden).');
+
+    const body = encodeURIComponent(lines.join('\n'));
+    const subject = encodeURIComponent('Mitgliedsantrag – HGV Stuttgart Ost e.V.');
+    const mailtoLink = `mailto:info@hgv-s-ost.de?subject=${subject}&body=${body}`;
+
     window.location.href = mailtoLink;
+    this.submitted = true;
   }
 }
+
