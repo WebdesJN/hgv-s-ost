@@ -75,7 +75,7 @@ import { NewsItem } from '../models/news.model';
   `,
   styles: [`
     .hero {
-      background: linear-gradient(135deg, rgba(15, 118, 110, 0.85) 0%, rgba(17, 94, 89, 0.85) 100%), url('/donnawetta-stuttgart-east-506170_1920.jpg');
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.85) 0%, rgba(17, 94, 89, 0.85) 100%), url('/hgv-s-ost/donnawetta-stuttgart-east-506170_1920.jpg');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
