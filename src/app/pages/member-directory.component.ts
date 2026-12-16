@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BILDER, bildUrl } from '../data/stadtteil-bilder';
 import { MemberService } from '../services/member.service';
-import { Member, MEMBER_KATEGORIEN, memberContactPerson, memberDisplayName } from '../models/member.model';
+import { Member, MEMBER_KATEGORIEN, formatTelefon, memberContactPerson, memberDisplayName } from '../models/member.model';
 
 interface DirectoryEntry {
   member: Member;
@@ -106,7 +106,7 @@ const UMLAUT: Record<string, string> = { Ä: 'A', Ö: 'O', Ü: 'U' };
                   @if (e.member.telefon) {
                     <li>
                       <span class="ico" aria-hidden="true">📞</span>
-                      <a [href]="'tel:' + telHref(e.member.telefon)">{{ e.member.telefon }}</a>
+                      <a [href]="'tel:' + telHref(tel(e.member))">{{ tel(e.member) }}</a>
                     </li>
                   }
                   @if (e.member.email) {
@@ -324,6 +324,10 @@ export class MemberDirectoryComponent {
   mapsUrl(m: Member): string {
     const q = `${m.strasse ?? ''}, ${m.plz ?? ''} ${m.ort ?? ''}`;
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+  }
+
+  tel(m: Member): string {
+    return formatTelefon(m.telefon, m.ort);
   }
 
   telHref(tel: string): string {
