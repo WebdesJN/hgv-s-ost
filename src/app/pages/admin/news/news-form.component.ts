@@ -49,7 +49,9 @@ import { NewsItem } from '../../../models/news.model';
 
         <div class="form-actions">
           <button type="submit" [disabled]="loading" class="btn">Speichern</button>
-          <button type="button" *ngIf="isEdit" (click)="remove()" class="btn btn-delete">Beitrag löschen</button>
+          @if (isEdit) {
+            <button type="button" (click)="remove()" class="btn btn-delete">Beitrag löschen</button>
+          }
         </div>
         @if (error) {
           <p class="error">{{ error }}</p>

@@ -15,12 +15,13 @@ import { AuthService } from '../services/auth.service';
           </div>
           <span>
             <strong>HGV Stuttgart Ost</strong>
-            <small>Aktuelles & Nachbarschaft</small>
+            <small>Handels- und Gewerbeverein</small>
           </span>
         </a>
         <nav>
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Startseite</a>
           <a routerLink="/aktuelles" routerLinkActive="active">Aktuelles</a>
+          <a routerLink="/mitglieder" routerLinkActive="active">Mitglieder</a>
           <a routerLink="/kontakt" routerLinkActive="active">Kontakt</a>
           <a routerLink="/anmeldung" routerLinkActive="active" class="btn btn-primary">Mitglied werden</a>
           @if (!isLoggedIn()) {
@@ -86,6 +87,13 @@ import { AuthService } from '../services/auth.service';
       flex-wrap: wrap;
       align-items: center;
       margin-left: auto;
+    }
+    nav a:not(.btn) {
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+      font-weight: 500;
+      font-size: 0.95rem;
     }
     nav a.router-link-active,
     nav a.router-link-active:hover,

@@ -10,8 +10,7 @@ export class MemberService {
     const { data, error } = await supabase
       .from(this.table)
       .select('*')
-      .eq('aktiv', true)
-      .order('nachname', { ascending: true });
+      .eq('aktiv', true);
     if (error) throw error;
     return (data ?? []) as Member[];
   }

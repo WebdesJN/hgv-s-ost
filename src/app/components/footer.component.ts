@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
 
 @Component({
   selector: 'app-footer',
@@ -15,9 +16,23 @@ import { RouterLink } from '@angular/router';
         <nav class="footer-nav">
           <a routerLink="/">Startseite</a>
           <a routerLink="/aktuelles">Aktuelles</a>
+          <a routerLink="/mitglieder">Mitglieder</a>
+          <a routerLink="/anmeldung">Mitglied werden</a>
+          <a routerLink="/kontakt">Kontakt</a>
           <a href="#">Impressum</a>
           <a href="#">Datenschutz</a>
         </nav>
+        <details class="credits">
+          <summary>Bildnachweis</summary>
+          <ul>
+            @for (b of bilder; track b.datei) {
+              <li>
+                <a [href]="quelle(b)" target="_blank" rel="noopener">{{ b.titel }}</a>
+                – Foto: {{ b.autor }}, <a [href]="b.lizenzUrl" target="_blank" rel="noopener">{{ b.lizenz }}</a>, via Wikimedia Commons
+              </li>
+            }
+          </ul>
+        </details>
         <p class="footer-copy">
           &copy; {{
             currentYear
@@ -67,6 +82,10 @@ import { RouterLink } from '@angular/router';
         color: var(--color-primary);
         text-decoration: underline;
       }
+      .credits { font-size: 0.8rem; color: var(--color-text-muted); max-width: 760px; }
+      .credits summary { cursor: pointer; }
+      .credits ul { text-align: left; margin: 0.5rem 0 0; padding-left: 1.2rem; }
+      .credits a { color: var(--color-text-muted); text-decoration: underline; }
       .footer-copy {
         margin: 0;
         font-size: 0.8rem;
@@ -77,4 +96,6 @@ import { RouterLink } from '@angular/router';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
+  readonly bilder = ALLE_BILDER;
+  readonly quelle = bildQuelle;
 }

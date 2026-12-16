@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MemberService } from '../../../services/member.service';
-import { Member } from '../../../models/member.model';
+import { Member, MEMBER_KATEGORIEN, memberDisplayName } from '../../../models/member.model';
 
 @Component({
   selector: 'app-admin-member-form',
@@ -17,13 +17,34 @@ import { Member } from '../../../models/member.model';
 
       <form (ngSubmit)="onSubmit()" #form="ngForm" class="form-card">
         <div class="form-grid">
-          <div class="field">
-            <label>Vorname *</label>
-            <input type="text" name="vorname" [(ngModel)]="member.vorname" required />
+          <div class="field wide">
+            <label>Geschäfts-/Firmenname</label>
+            <input type="text" name="firma" placeholder="z. B. Ostend-Apotheke" [(ngModel)]="member.firma" />
           </div>
           <div class="field">
-            <label>Nachname *</label>
-            <input type="text" name="nachname" [(ngModel)]="member.nachname" required />
+            <label>Branche</label>
+            <input type="text" name="branche" placeholder="z. B. Apotheke" [(ngModel)]="member.branche" />
+          </div>
+          <div class="field">
+            <label>Kategorie</label>
+            <select name="kategorie" [(ngModel)]="member.kategorie">
+              <option [ngValue]="null">– keine –</option>
+              @for (k of kategorien; track k) {
+                <option [ngValue]="k">{{ k }}</option>
+              }
+            </select>
+          </div>
+          <div class="field wide">
+            <label>Webseite</label>
+            <input type="url" name="webseite" placeholder="https://…" [(ngModel)]="member.webseite" />
+          </div>
+          <div class="field">
+            <label>Vorname (Ansprechperson)</label>
+            <input type="text" name="vorname" [(ngModel)]="member.vorname" />
+          </div>
+          <div class="field">
+            <label>Nachname (Ansprechperson)</label>
+            <input type="text" name="nachname" [(ngModel)]="member.nachname" />
           </div>
           <div class="field">
             <label>E-Mail</label>
@@ -68,7 +89,9 @@ import { Member } from '../../../models/member.model';
 
         <div class="form-actions">
           <button type="submit" [disabled]="loading" class="btn">Speichern</button>
-          <button type="button" *ngIf="isEdit" (click)="remove()" class="btn btn-delete">Mitglied löschen</button>
+          @if (isEdit) {
+            <button type="button" (click)="remove()" class="btn btn-delete">Mitglied löschen</button>
+          }
         </div>
         @if (error) {
           <p class="error">{{ error }}</p>
@@ -83,6 +106,7 @@ import { Member } from '../../../models/member.model';
     .form-card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 24px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
     .field { display: flex; flex-direction: column; }
+    .field.wide { grid-column: 1 / -1; }
     label { font-weight: 600; margin-bottom: 6px; font-size: 14px; color: #333; }
     input, select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
     .form-actions { display: flex; gap: 12px; margin-top: 24px; }
@@ -100,6 +124,7 @@ export class AdminMemberFormComponent {
     nachname: '',
     aktiv: true,
   };
+  readonly kategorien = MEMBER_KATEGORIEN;
   isEdit = false;
   loading = false;
   error = '';
@@ -126,6 +151,10 @@ export class AdminMemberFormComponent {
 
   async onSubmit() {
     this.error = '';
+    if (!this.member.firma?.trim() && !this.member.nachname?.trim()) {
+      this.error = 'Bitte einen Geschäftsnamen oder einen Nachnamen angeben.';
+      return;
+    }
     this.loading = true;
     try {
       if (this.isEdit && this.member.id) {
@@ -144,7 +173,7 @@ export class AdminMemberFormComponent {
 
   async remove() {
     if (!this.member.id) return;
-    if (!confirm(`Mitglied "${this.member.vorname} ${this.member.nachname}" wirklich löschen?`)) return;
+    if (!confirm(`Mitglied "${memberDisplayName(this.member)}" wirklich löschen?`)) return;
     try {
       await this.memberService.remove(this.member.id);
       this.router.navigate(['../'], { relativeTo: this.route });

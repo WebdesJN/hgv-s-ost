@@ -2,7 +2,7 @@
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MemberService } from '../../../services/member.service';
-import { Member } from '../../../models/member.model';
+import { Member, memberDisplayName } from '../../../models/member.model';
 
 @Component({
   selector: 'app-admin-member-list',
@@ -19,7 +19,7 @@ import { Member } from '../../../models/member.model';
       </div>
 
       <div class="toolbar">
-        <input [(ngModel)]="search" placeholder="Nach Name, E-Mail oder Mitgliedsnummer suchen …" aria-label="Suchen" />
+        <input [(ngModel)]="search" placeholder="Nach Geschäft, Name, E-Mail oder Mitgliedsnummer suchen …" aria-label="Suchen" />
       </div>
 
       @if (loading) {
@@ -41,20 +41,20 @@ import { Member } from '../../../models/member.model';
           <tbody>
             @for (m of filteredMembers(); track m.id) {
               <tr>
-                <td>{{ m.vorname }} {{ m.nachname }}</td>
+                <td><strong>{{ displayName(m) }}</strong>@if (m.firma && (m.vorname || m.nachname)) {<br /><small>{{ m.vorname }} {{ m.nachname }}</small>}</td>
                 <td>{{ m.email || '-' }}</td>
                 <td>{{ m.telefon || '-' }}</td>
                 <td>{{ m.mitgliedsnummer || '-' }}</td>
                 <td><span class="badge" [class.active]="m.aktiv">{{ m.aktiv ? 'aktiv' : 'inaktiv' }}</span></td>
                 <td class="actions">
                   <a [routerLink]="[m.id, 'edit']" class="btn-small">Bearbeiten</a>
-                  <button class="btn-small btn-delete" (click)="delete(m.id!, m.vorname, m.nachname)">Löschen</button>
+                  <button class="btn-small btn-delete" (click)="delete(m)">Löschen</button>
                 </td>
               </tr>
             }
           </tbody>
         </table>
-        <p class="hint">Insgesamt {{ members.length }} Mitglieder im Verzeichnis.</p>
+        <p class="hint">Insgesamt {{ members().length }} Mitglieder im Verzeichnis.</p>
       }
     </div>
   `,
@@ -81,17 +81,23 @@ import { Member } from '../../../models/member.model';
   `]
 })
 export class AdminMemberListComponent {
-  members: Member[] = [];
+  members = signal<Member[]>([]);
   search = signal('');
   loading = true;
+  readonly displayName = memberDisplayName;
 
   filteredMembers = computed(() => {
     const q = this.search().toLowerCase().trim();
-    if (!q) return this.members;
-    return this.members.filter((m) =>
-      (m.vorname + ' ' + m.nachname).toLowerCase().includes(q) ||
-      m.email?.toLowerCase().includes(q) ||
-      m.mitgliedsnummer?.toLowerCase().includes(q)
+    const sorted = [...this.members()].sort((a, b) =>
+      memberDisplayName(a).localeCompare(memberDisplayName(b), 'de', { sensitivity: 'base' })
+    );
+    if (!q) return sorted;
+    return sorted.filter((m) =>
+      [m.firma, m.vorname, m.nachname, m.email, m.mitgliedsnummer, m.branche]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(q)
     );
   });
 
@@ -102,7 +108,7 @@ export class AdminMemberListComponent {
   async load() {
     try {
       this.loading = true;
-      this.members = await this.memberService.getAllIncludingInactive();
+      this.members.set(await this.memberService.getAllIncludingInactive());
     } catch (err) {
       console.error('Fehler beim Laden der Mitglieder:', err);
     } finally {
@@ -110,11 +116,11 @@ export class AdminMemberListComponent {
     }
   }
 
-  async delete(id: string, vorname: string, nachname: string) {
-    if (!confirm("Mitglied '" + vorname + " " + nachname + "' wirklich löschen?")) return;
+  async delete(m: Member) {
+    if (!confirm(`Mitglied '${memberDisplayName(m)}' wirklich löschen?`)) return;
     try {
-      await this.memberService.remove(id);
-      this.members = this.members.filter((m) => m.id !== id);
+      await this.memberService.remove(m.id);
+      this.members.update((list) => list.filter((x) => x.id !== m.id));
     } catch (err) {
       alert('Fehler beim Löschen: ' + err);
     }
