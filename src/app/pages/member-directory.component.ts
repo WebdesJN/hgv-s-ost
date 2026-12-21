@@ -240,7 +240,7 @@ export class MemberDirectoryComponent {
 
   readonly heroBackground =
     'linear-gradient(100deg, rgba(10, 60, 56, 0.92) 0%, rgba(15, 118, 110, 0.72) 60%, rgba(15, 118, 110, 0.35) 100%), ' +
-    `url("${bildUrl(BILDER.schloesslesstrasse)}")`;
+    `url("${bildUrl(BILDER.eduardPfeifferPlatzBrunnen)}")`;
 
   readonly alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
   members = signal<Member[]>([]);

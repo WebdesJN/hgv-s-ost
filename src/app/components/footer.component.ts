@@ -19,7 +19,7 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
           <a routerLink="/mitglieder">Mitglieder</a>
           <a routerLink="/anmeldung">Mitglied werden</a>
           <a routerLink="/kontakt">Kontakt</a>
-          <a href="#">Impressum</a>
+          <a routerLink="/impressum">Impressum</a>
           <a routerLink="/datenschutz">Datenschutz</a>
         </nav>
         <details class="credits">
@@ -28,7 +28,7 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
             @for (b of bilder; track b.datei) {
               <li>
                 <a [href]="quelle(b)" target="_blank" rel="noopener">{{ b.titel }}</a>
-                – Foto: {{ b.autor }}, <a [href]="b.lizenzUrl" target="_blank" rel="noopener">{{ b.lizenz }}</a>, via Wikimedia Commons
+                – Foto: {{ b.autor }}, <a [href]="b.lizenzUrl" target="_blank" rel="noopener">{{ b.lizenz }}</a>, via Wikimedia Commons{{ b.bearbeitung ? ' (' + b.bearbeitung + ')' : '' }}
               </li>
             }
           </ul>

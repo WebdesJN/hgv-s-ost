@@ -12,6 +12,8 @@ export interface StadtteilBild {
   autor: string;
   lizenz: string;
   lizenzUrl: string;
+  /** Hinweis auf eigene Bearbeitung, z. B. „zugeschnitten“ (bei CC BY-SA anzugeben) */
+  bearbeitung?: string;
 }
 
 const LIZENZ = {
@@ -22,8 +24,15 @@ const LIZENZ = {
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
 } as const;
 
-function bild(lokal: string, datei: string, titel: string, autor: string, lizenz: keyof typeof LIZENZ): StadtteilBild {
-  return { lokal, datei, titel, autor, lizenz, lizenzUrl: LIZENZ[lizenz] };
+function bild(
+  lokal: string,
+  datei: string,
+  titel: string,
+  autor: string,
+  lizenz: keyof typeof LIZENZ,
+  bearbeitung?: string,
+): StadtteilBild {
+  return { lokal, datei, titel, autor, lizenz, lizenzUrl: LIZENZ[lizenz], bearbeitung };
 }
 
 export const BILDER = {
@@ -32,8 +41,8 @@ export const BILDER = {
   gaisburg: bild('gaisburg.jpg', 'StgtGaisburg05.jpg', 'Gaisburg', 'Ziegler175', 'CC0'),
   bergerKirche: bild('berger-kirche.jpg', 'Berger Kirche.jpg', 'Berger Kirche', 'Giftzwerg 88', 'CC BY-SA 3.0'),
   gerokstrasse: bild('gerokstrasse.jpg', 'Stadtbahn Stuttgart Gerokstraße 3007.JPG', 'Stadtbahn an der Gerokstraße', 'Joma2411', 'CC BY-SA 4.0'),
-  gablenbergerHauptstrasse: bild('gablenberger-hauptstrasse.jpg', '20170218 - Stuttgart - Gablenberger Hauptstraße 39.jpg', 'Gablenberger Hauptstraße', 'Zinnmann', 'CC BY-SA 4.0'),
-  schloesslesstrasse: bild('schloesslesstrasse.jpg', 'StgtSchlösslesstraße3.jpg', 'Altbauten in Gablenberg', 'Ziegler175', 'CC0'),
+  eduardPfeifferPlatzBrunnen: bild('eduard-pfeiffer-platz-brunnen.jpg', 'Jünglings-Brunnen, Eduard-Pfeiffer-Platz, Stuttgart.jpg', 'Jünglingsbrunnen am Eduard-Pfeiffer-Platz', 'Fyrtaarn', 'CC BY-SA 4.0'),
+  eduardPfeifferPlatzDenkstein: bild('eduard-pfeiffer-platz-denkstein.jpg', 'Denkstein, Eduard-Pfeiffer-Platz, Stuttgart.jpg', 'Denkstein am Eduard-Pfeiffer-Platz', 'Fyrtaarn', 'CC BY-SA 4.0', 'zugeschnitten'),
 } satisfies Record<string, StadtteilBild>;
 
 export const ALLE_BILDER: StadtteilBild[] = Object.values(BILDER);

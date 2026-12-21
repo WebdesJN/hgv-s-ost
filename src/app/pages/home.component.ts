@@ -290,7 +290,7 @@ export class HomeComponent {
     BILDER.uhlandshoehe,
     BILDER.gaisburg,
     BILDER.bergerKirche,
-    BILDER.gablenbergerHauptstrasse,
+    BILDER.eduardPfeifferPlatzDenkstein,
     BILDER.gerokstrasse,
   ];
   readonly url = bildUrl;
