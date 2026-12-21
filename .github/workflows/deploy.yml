@@ -35,6 +35,9 @@ jobs:
       - name: Build Angular
         run: npx ng build --configuration production --base-href=/hgv-s-ost/
 
+      - name: Add .nojekyll file
+        run: touch dist/stuttgart-ost-hgv/browser/.nojekyll
+
       - name: Find index.html location
         run: |
           echo "Searching for index.html..."
