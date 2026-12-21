@@ -7,10 +7,22 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 To start a local development server, run:
 
 ```bash
-ng serve
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Öffne dann im Browser: `http://localhost:4200/`
+
+Die Anwendung lädt automatisch neu, wenn du Quelldateien änderst.
+
+> Hinweis: `ng serve` unterstützt keinen `--base-href`. Der Produktions-Build (GitHub Pages) verwendet jedoch korrekt `--base-href=/hgv-s-ost/` und wird unter `http://<deine-domain>/hgv-s-ost/` ausgeliefert.
+>
+> Wenn du lokal genau den Produktionspfad `/hgv-s-ost/` testen möchtest, baue zuerst und liefere den Ordner statisch aus:
+>
+> ```bash
+> ng build --configuration production --base-href /hgv-s-ost/
+> npx http-server dist/stuttgart-ost-hgv/browser -p 4200
+> ```
+> Dann aufrufen: `http://localhost:4200/hgv-s-ost/`
 
 ## Code scaffolding
 
