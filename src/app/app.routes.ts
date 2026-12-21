@@ -3,6 +3,7 @@ import { HomeComponent } from './pages/home.component';
 import { NewsListComponent } from './pages/news-list.component';
 import { NewsDetailComponent } from './pages/news-detail.component';
 import { KontaktComponent } from './pages/kontakt.component';
+import { DatenschutzComponent } from './pages/datenschutz.component';
 import { AnmeldungComponent } from './pages/anmeldung.component';
 import { MemberDirectoryComponent } from './pages/member-directory.component';
 import { LoginComponent } from './components/login.component';
@@ -18,6 +19,7 @@ export const routes: Routes = [
   { path: 'aktuelles', component: NewsListComponent },
   { path: 'aktuelles/:id', component: NewsDetailComponent },
   { path: 'kontakt', component: KontaktComponent },
+  { path: 'datenschutz', component: DatenschutzComponent },
   { path: 'anmeldung', component: AnmeldungComponent },
   { path: 'mitglieder', component: MemberDirectoryComponent },
   { path: 'login', component: LoginComponent },

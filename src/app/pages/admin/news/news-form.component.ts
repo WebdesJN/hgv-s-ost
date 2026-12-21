@@ -1,8 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+import { supabase } from '../../../supabase-client';
 import { NewsService } from '../../../services/news.service';
 import { NewsItem } from '../../../models/news.model';
+
+const STORAGE_BUCKET = 'news-bilder';
 
 @Component({
   selector: 'app-admin-news-form',
@@ -42,9 +45,18 @@ import { NewsItem } from '../../../models/news.model';
           <input type="date" name="veroeffentlicht_am" [(ngModel)]="newsItem.veroeffentlicht_am" />
         </div>
 
-        <div class="field">
-          <label>Bild-URL</label>
-          <input type="text" name="bildUrl" placeholder="https://..." [(ngModel)]="newsItem.bild_url" />
+        <div class="field full">
+          <label>Bild</label>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+          @if (selectedFile) {
+            <div class="image-preview">
+              <img [src]="previewUrl" alt="Vorschau" />
+              <button type="button" class="btn-delete" (click)="removeImage()">Entfernen</button>
+            </div>
+          }
+          @if (uploading) {
+            <p class="hint">Bild wird hochgeladen …</p>
+          }
         </div>
 
         <div class="form-actions">
@@ -70,6 +82,8 @@ import { NewsItem } from '../../../models/news.model';
     input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box; }
     textarea { font-family: inherit; resize: vertical; }
     .hint { font-size: 12px; color: #666; margin-top: 4px; display: block; }
+    .image-preview { margin-top: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .image-preview img { max-width: 200px; max-height: 150px; object-fit: cover; border: 1px solid #ccc; border-radius: 6px; }
     .form-actions { display: flex; gap: 12px; margin-top: 24px; }
     .btn { padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 14px; }
     .btn { background: #1f6f3f; color: white; }
@@ -91,7 +105,11 @@ export class AdminNewsFormComponent {
   contentText = '';
   isEdit = false;
   loading = false;
+  uploading = false;
   error = '';
+
+  selectedFile: File | null = null;
+  previewUrl: string | null = null;
 
   private newsService = inject(NewsService);
   private route = inject(ActivatedRoute);
@@ -117,17 +135,50 @@ export class AdminNewsFormComponent {
     }
   }
 
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) return;
+    this.selectedFile = input.files[0];
+    this.previewUrl = URL.createObjectURL(this.selectedFile);
+  }
+
+  removeImage() {
+    this.selectedFile = null;
+    this.previewUrl = null;
+    this.newsItem.bild_url = undefined;
+  }
+
+  async uploadImage(file: File): Promise<string> {
+    const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
+    const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(fileName, file, {
+      cacheControl: '3600',
+      upsert: false,
+    });
+    if (error) throw error;
+
+    const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(fileName);
+    return data.publicUrl;
+  }
+
   async onSubmit() {
     this.error = '';
     this.loading = true;
     try {
+      let bildUrl = this.newsItem.bild_url;
+
+      // Wenn eine neue Datei ausgewählt wurde, hochladen
+      if (this.selectedFile) {
+        this.uploading = true;
+        bildUrl = await this.uploadImage(this.selectedFile);
+      }
+
       const payload: Omit<NewsItem, 'id' | 'created_at' | 'updated_at'> = {
         titel: this.newsItem.titel,
         teaser: this.newsItem.teaser ?? '',
         inhalt: this.contentText.split('\n').filter((line) => line.trim().length > 0),
         kategorie: this.newsItem.kategorie ?? '',
         veroeffentlicht_am: this.newsItem.veroeffentlicht_am,
-        bild_url: this.newsItem.bild_url,
+        bild_url: bildUrl,
         views: this.newsItem.views ?? 0,
       };
 
@@ -141,6 +192,7 @@ export class AdminNewsFormComponent {
       this.error = err.message || 'Speichern fehlgeschlagen';
     } finally {
       this.loading = false;
+      this.uploading = false;
     }
   }
 

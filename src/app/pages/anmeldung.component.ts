@@ -303,13 +303,6 @@
               </label>
             </div>
 
-            <div class="checkbox-item full-width">
-              <input type="checkbox" id="agb" name="agb" required />
-              <label for="agb">
-                Ich erkenne die <a href="/satzung">Satzung</a> des HGV Stuttgart Ost e.V. an.
-              </label>
-            </div>
-
           </div>
 
           <div class="actions">
@@ -377,7 +370,6 @@ export class AnmeldungComponent {
       bic: 'BIC',
       kontoinhaber: 'Kontoinhaber',
       datenschutz: 'Datenschutzbestimmungen',
-      agb: 'Satzung',
     };
 
     for (const [key, value] of Object.entries(data)) {

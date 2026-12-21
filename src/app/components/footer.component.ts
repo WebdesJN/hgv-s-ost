@@ -20,7 +20,7 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
           <a routerLink="/anmeldung">Mitglied werden</a>
           <a routerLink="/kontakt">Kontakt</a>
           <a href="#">Impressum</a>
-          <a href="#">Datenschutz</a>
+          <a routerLink="/datenschutz">Datenschutz</a>
         </nav>
         <details class="credits">
           <summary>Bildnachweis</summary>
