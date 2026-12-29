@@ -306,9 +306,9 @@
           </div>
 
           <div class="actions">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href='/Hgv%20Beitritt-neu%2090%20Euro.pdf'">
+            <a class="btn btn-secondary" href="Hgv%20Beitritt-neu%2090%20Euro.pdf" download>
               📄 PDF-Vorlage herunterladen
-            </button>
+            </a>
             <button type="submit" class="btn btn-primary">
               Antrag absenden →
             </button>
