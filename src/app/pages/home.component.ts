@@ -4,7 +4,7 @@ import { NewsService } from '../services/news.service';
 import { MemberService } from '../services/member.service';
 import { NewsItem } from '../models/news.model';
 import { Member, MEMBER_KATEGORIEN } from '../models/member.model';
-import { BILDER, StadtteilBild, bildUrl } from '../data/stadtteil-bilder';
+import { BILDER, OSTENDPLATZ, StadtteilBild, bildUrl } from '../data/stadtteil-bilder';
 
 const KATEGORIE_ICON: Record<string, string> = {
   'Einkaufen': '🛍️',
@@ -288,7 +288,7 @@ export class HomeComponent {
 
   readonly galerie: Pick<StadtteilBild, 'lokal' | 'titel'>[] = [
     BILDER.uhlandshoehe,
-    { lokal: 'ostendplatz.jpeg', titel: 'Ostendplatz' },
+    OSTENDPLATZ,
     BILDER.bergerKirche,
     BILDER.eduardPfeifferPlatzDenkstein,
     BILDER.gerokstrasse,

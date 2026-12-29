@@ -44,12 +44,13 @@ jobs:
       - name: Add .nojekyll file
         run: touch dist/stuttgart-ost-hgv/browser/.nojekyll
 
-      - name: Find index.html location
+      - name: Support direct links to public Angular routes
+        working-directory: dist/stuttgart-ost-hgv/browser
         run: |
-          echo "Searching for index.html..."
-          find dist -name "index.html" -type f 2>/dev/null || echo "index.html NOT FOUND anywhere!"
-          ls -la dist/stuttgart-ost-hgv/ 2>/dev/null || echo "dist/stuttgart-ost-hgv not found"
-          ls -la dist/stuttgart-ost-hgv/browser/ 2>/dev/null || echo "browser subfolder not found"
+          for page in impressum datenschutz kontakt mitglieder anmeldung aktuelles; do
+            mkdir -p "$page"
+            cp index.html "$page/index.html"
+          done
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

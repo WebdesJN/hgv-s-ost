@@ -1,9 +1,11 @@
 ﻿import { Component } from '@angular/core';
 
+import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-anmeldung',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   styles: [
     `
       .anmeldung-section {
@@ -182,7 +184,9 @@
 
       @if (submitted) {
         <div class="success-message">
-          <strong>Vielen Dank für Ihre Anmeldung!</strong> Ihre Daten wurden an uns übermittelt. Wir melden uns in Kürze bei Ihnen.
+          <strong>Bitte verschicken Sie den Antrag in Ihrem E-Mail-Programm.</strong>
+          Falls sich kein Entwurf öffnet, nutzen Sie bitte die
+          <a href="Hgv%20Beitritt-neu%2090%20Euro.pdf" download>PDF-Vorlage</a>.
         </div>
       } @else {
         <form class="form-card" (submit)="onSubmit($event)">
@@ -299,7 +303,7 @@
             <div class="checkbox-item full-width">
               <input type="checkbox" id="datenschutz" name="datenschutz" required />
               <label for="datenschutz">
-                Ich habe die <a href="/datenschutz">Datenschutzbestimmungen</a> gelesen und bin einverstanden.
+                Ich habe die <a routerLink="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.
               </label>
             </div>
 
@@ -310,7 +314,7 @@
               📄 PDF-Vorlage herunterladen
             </a>
             <button type="submit" class="btn btn-primary">
-              Antrag absenden →
+              E-Mail-Entwurf öffnen →
             </button>
           </div>
 
@@ -318,13 +322,13 @@
 
         <div class="hinweis-box">
           <p>
-            <strong>Hinweis:</strong> Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einem
-            ausgefüllten Antrag. Senden Sie diesen bitte an
-            <strong>info&#64;hgv-s-ost.de</strong> oder geben Sie ihn im Verein ab.
+            Der E-Mail-Entwurf enthält auch Ihre Bankdaten. E-Mails sind nicht immer Ende-zu-Ende
+            verschlüsselt. Sie können die PDF-Vorlage auch ausdrucken und im Verein abgeben.
           </p>
           <p>
             Bei Fragen zur Mitgliedschaft helfen wir Ihnen gerne unter
-            <strong>info&#64;hgv-s-ost.de</strong> oder telefonisch unter <strong>0711 / 123 456</strong> weiter.
+            <a href="mailto:info&#64;hgv-s-ost.de">info&#64;hgv-s-ost.de</a>
+            oder telefonisch unter <a href="tel:+4971123190898">0711 23 19 08 98</a> weiter.
           </p>
         </div>
       }

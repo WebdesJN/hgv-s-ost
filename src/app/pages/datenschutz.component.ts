@@ -1,75 +1,115 @@
 import { Component } from '@angular/core';
 
+import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-datenschutz',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <section class="datenschutz-section">
       <div class="datenschutz-header">
-        <h1>Datenschutzbestimmungen</h1>
+        <h1>Datenschutzerklärung</h1>
         <p class="subtitle">HGV Stuttgart Ost e.V.</p>
       </div>
 
       <div class="datenschutz-content">
-        <h2>1. Verantwortlicher</h2>
+        <h2>Verantwortlicher</h2>
         <p>
-          HGV Stuttgart Ost e.V.<br />
-          Ostendstraße 35<br />
-          70190 Stuttgart<br />
-          E-Mail: info&#64;hgv-s-ost.de
+          Handels- und Gewerbeverein Stuttgart-Ost e.V. (HGV)<br />
+          Ostendstraße 35, 70190 Stuttgart<br />
+          <a href="mailto:info&#64;hgv-s-ost.de">info&#64;hgv-s-ost.de</a> ·
+          <a href="tel:+4971123190898">0711 23 19 08 98</a>
+        </p>
+        <p>Angaben zur Vertretung finden Sie im <a routerLink="/impressum">Impressum</a>.</p>
+
+        <h2>Besuch der Website</h2>
+        <p>
+          GitHub Pages liefert diese Website aus. Bei jedem Abruf erhält GitHub technische
+          Verbindungsdaten und protokolliert die IP-Adresse zum Schutz vor Missbrauch.
+          Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website
+          (Art. 6 Abs. 1 Buchst. f DSGVO).
+          <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>
+        </p>
+        <p>
+          Für die Schriftart Inter lädt Ihr Browser Schriftdateien von Google Fonts.
+          Dabei erhält Google Ihre IP-Adresse und technische Angaben zur Anfrage.
+          <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>
         </p>
 
-        <h2>2. Erhebung und Verarbeitung personenbezogener Daten</h2>
+        <h2>Aktuelles und Mitgliederverzeichnis</h2>
         <p>
-          Wir erheben und speichern personenbezogene Daten (insbesondere Name,
-          Anschrift, E-Mail-Adresse, Telefonnummer, Mitgliedsdaten und
-          Zahlungsdaten) nur, wenn Sie uns diese freiwillig mitteilen – etwa im
-          Rahmen einer Mitgliedschaft, einer Anfrage oder über unser
-          Anmeldeformular.
+          Für Beiträge, Bilder und das <a routerLink="/mitglieder">Mitgliederverzeichnis</a>
+          ruft Ihr Browser Daten von Supabase ab. Dabei werden Ihre IP-Adresse und die angefragte
+          Ressource an den Dienst übermittelt. Bei extern eingebundenen Beitragsbildern erhält
+          auch der jeweilige Bildanbieter die Anfrage.
+        </p>
+        <p>
+          Wir stellen unsere Mitgliedsbetriebe öffentlich vor, damit Interessierte sie finden und
+          kontaktieren können. Je nach Eintrag sind Firma, Branche, Ansprechperson, Adresse,
+          Telefonnummer, E-Mail-Adresse und Website öffentlich sichtbar. Grundlage ist unser
+          berechtigtes Interesse an der Darstellung der Mitgliedsbetriebe und der Information
+          über das Vereinsleben (Art. 6 Abs. 1 Buchst. f DSGVO). Für eine Korrektur oder Entfernung
+          Ihres Eintrags <a routerLink="/kontakt">kontaktieren Sie uns bitte</a>.
+        </p>
+        <p>
+          Für den geschützten Verwaltungsbereich prüft Supabase die Anmeldedaten und speichert
+          Sitzungsinformationen im lokalen Speicher des Browsers. Sie halten die Anmeldung
+          aufrecht. Melden Sie sich auf gemeinsam genutzten Geräten nach der Arbeit ab.
+          <a href="https://supabase.com/privacy">Datenschutzerklärung von Supabase</a>
+        </p>
+        <p>
+          Bei der Nutzung dieser Dienste können Daten auch außerhalb des Europäischen
+          Wirtschaftsraums verarbeitet werden, insbesondere in den USA. Informationen zu
+          den jeweiligen Übermittlungen finden Sie in den verlinkten Datenschutzhinweisen.
         </p>
 
-        <h2>3. Zweck der Datenverarbeitung</h2>
+        <h2>Kontakt und Mitgliedsantrag</h2>
         <p>
-          Die Daten werden ausschließlich für die Verwaltung der Mitgliedschaft,
-          die Kommunikation mit Mitgliedern und Interessenten sowie für
-          satzungsgemäße Vereinszwecke verwendet. Eine Weitergabe an Dritte
-          erfolgt nicht, es sei denn, dies ist gesetzlich vorgeschrieben oder
-          Sie haben ausdrücklich eingewilligt.
+          Bei allgemeinen Anfragen verwenden wir Ihre Kontaktdaten und Ihre Nachricht, um
+          Ihnen zu antworten (Art. 6 Abs. 1 Buchst. f DSGVO). Geht es um die Anbahnung oder
+          Durchführung einer Mitgliedschaft, gilt Art. 6 Abs. 1 Buchst. b DSGVO.
+        </p>
+        <p>
+          Das <a routerLink="/anmeldung">Beitrittsformular</a> übergibt Ihre Eingaben einschließlich
+          der Bankverbindung an Ihr E-Mail-Programm. Der Verein erhält die Angaben erst, wenn
+          Sie die Nachricht versenden. Sie können den Antrag auch auf Papier abgeben.
+          Wir verwenden die Daten zur Bearbeitung des Antrags, zur Mitgliederverwaltung
+          und zum Beitragseinzug. Bei Lastschrift erhalten die beteiligten Banken die
+          erforderlichen Zahlungsdaten.
         </p>
 
-        <h2>4. Rechtsgrundlage</h2>
+        <h2>Externe Links</h2>
         <p>
-          Die Verarbeitung erfolgt auf Basis von Art. 6 Abs. 1 lit. b DSGVO
-          (Vertragserfüllung bzw. vorvertragliche Maßnahmen) sowie Art. 6 Abs. 1
-          lit. f DSGVO (berechtigtes Interesse des Vereins).
+          Links zu Google Maps, den Websites von Mitgliedern und den Bildquellen führen zu
+          anderen Anbietern. Wenn Sie einen Kartenlink öffnen, wird die ausgewählte
+          Geschäftsadresse als Suchanfrage an Google Maps übermittelt.
         </p>
 
-        <h2>5. Speicherdauer</h2>
+        <h2>Speicherdauer</h2>
         <p>
-          Personenbezogene Daten werden nur so lange gespeichert, wie es für den
-          jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungsfristen
-          dies vorsehen.
+          Wir löschen Anfragen nach abschließender Bearbeitung und Mitgliedsdaten, sobald
+          sie nach Ende der Mitgliedschaft und Abrechnung der Beiträge nicht mehr benötigt
+          werden. Für Unterlagen mit gesetzlichen Aufbewahrungspflichten gilt die jeweilige
+          gesetzliche Frist (Art. 6 Abs. 1 Buchst. c DSGVO).
         </p>
 
-        <h2>6. Ihre Rechte</h2>
+        <h2>Ihre Rechte</h2>
         <p>
-          Sie haben jederzeit ein Recht auf Auskunft, Berichtigung, Löschung,
-          Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch
-          gegen die Verarbeitung Ihrer personenbezogenen Daten. Richten Sie Ihre
-          Anfrage bitte an <strong>info&#64;hgv-s-ost.de</strong>.
+          Unter den gesetzlichen Voraussetzungen können Sie Auskunft, Berichtigung, Löschung,
+          Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen. Eine erteilte
+          Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.
         </p>
-
-        <h2>7. Beschwerderecht</h2>
         <p>
-          Sie haben das Recht, sich bei einer Aufsichtsbehörde zu beschweren,
-          beispielsweise beim Landesbeauftragten für den Datenschutz und die
-          Informationsfreiheit Baden-Württemberg.
+          <strong>Widerspruchsrecht nach Art. 21 DSGVO</strong><br />
+          Soweit wir Daten aufgrund berechtigter Interessen verarbeiten, können Sie aus Gründen,
+          die sich aus Ihrer besonderen Situation ergeben, widersprechen. Schreiben Sie uns
+          zum Beispiel an <a href="mailto:info&#64;hgv-s-ost.de">info&#64;hgv-s-ost.de</a>.
         </p>
-
-        <h2>8. Kontakt</h2>
         <p>
-          Bei Fragen zum Datenschutz wenden Sie sich bitte an den Verantwortlichen
-          unter <strong>info&#64;hgv-s-ost.de</strong>.
+          Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, etwa beim
+          <a href="https://www.baden-wuerttemberg.datenschutz.de/beschwerde/">Landesbeauftragten
+          für den Datenschutz und die Informationsfreiheit Baden-Württemberg</a>.
         </p>
       </div>
     </section>

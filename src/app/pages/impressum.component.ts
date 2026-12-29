@@ -27,16 +27,14 @@ import { RouterLink } from '@angular/router';
         <h2>Kontakt</h2>
         <p>
           Telefon: <a href="tel:+4971123190898">0711 23 19 08 98</a><br />
-          E-Mail: <a href="mailto:info&#64;hgv-s-ost.de">info&#64;hgv-s-ost.de</a><br />
-          Web: <a href="https://www.hgv-s-ost.de">www.hgv-s-ost.de</a>
+          E-Mail: <a href="mailto:info&#64;hgv-s-ost.de">info&#64;hgv-s-ost.de</a>
         </p>
 
         <h2>Registereintrag</h2>
         <p>
           Eingetragen im Vereinsregister<br />
           Registergericht: Amtsgericht Stuttgart<br />
-          <!-- TODO: Registernummer (VR …) eintragen, sobald sie vorliegt -->
-          Registernummer: wird nachgetragen
+          Registernummer: VR 4480
         </p>
 
         <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
@@ -55,8 +53,8 @@ import { RouterLink } from '@angular/router';
 
         <h2>Bildnachweis</h2>
         <p>
-          Die Stadtteilfotos stammen von Wikimedia Commons und stehen unter freien Lizenzen. Urheber und
-          Lizenzen sind im Bildnachweis am Ende jeder Seite aufgeführt.
+          Unter „Bildnachweise“ am Seitenende finden Sie das Vereinslogo, das Foto vom Ostendplatz
+          sowie die Quellen, Urheber und Lizenzen der Fotos von Wikimedia Commons.
         </p>
 
         <p class="hinweis">

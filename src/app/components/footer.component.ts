@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
+import { ALLE_BILDER, OSTENDPLATZ, bildUrl, bildQuelle } from '../data/stadtteil-bilder';
 
 @Component({
   selector: 'app-footer',
@@ -23,8 +23,10 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
           <a routerLink="/datenschutz">Datenschutz</a>
         </nav>
         <details class="credits">
-          <summary>Bildnachweis</summary>
+          <summary>Bildnachweise</summary>
           <ul>
+            <li><a [href]="ostendplatzUrl">{{ ostendplatz.titel }}</a> – Foto der Startseitengalerie</li>
+            <li><a href="HGV LOGO.png">Vereinslogo des HGV Stuttgart-Ost</a></li>
             @for (b of bilder; track b.datei) {
               <li>
                 <a [href]="quelle(b)" target="_blank" rel="noopener">{{ b.titel }}</a>
@@ -36,7 +38,7 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
         <p class="footer-copy">
           &copy; {{
             currentYear
-          }} HGV Stuttgart Ost e.V. &bull; Alle Rechte vorbehalten.
+          }} HGV Stuttgart Ost e.V.
         </p>
       </div>
     </footer>
@@ -96,6 +98,8 @@ import { ALLE_BILDER, bildQuelle } from '../data/stadtteil-bilder';
 })
 export class FooterComponent {
   currentYear = new Date().getFullYear();
+  readonly ostendplatz = OSTENDPLATZ;
+  readonly ostendplatzUrl = bildUrl(OSTENDPLATZ);
   readonly bilder = ALLE_BILDER;
   readonly quelle = bildQuelle;
 }

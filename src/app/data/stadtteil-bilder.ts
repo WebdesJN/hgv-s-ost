@@ -17,8 +17,6 @@ export interface StadtteilBild {
 }
 
 const LIZENZ = {
-  'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.de',
-  'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.de',
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/deed.de',
   'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/deed.de',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
@@ -34,6 +32,8 @@ function bild(
 ): StadtteilBild {
   return { lokal, datei, titel, autor, lizenz, lizenzUrl: LIZENZ[lizenz], bearbeitung };
 }
+
+export const OSTENDPLATZ = { lokal: 'ostendplatz.jpeg', titel: 'Ostendplatz' };
 
 export const BILDER = {
   ostVomFernsehturm: bild('ost-vom-fernsehturm.jpg', 'Stuttgart-Ost vom Fernsehturm.jpg', 'Stuttgart-Ost vom Fernsehturm', 'Andreas Praefcke', 'CC BY 3.0'),
