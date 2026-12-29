@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BILDER } from '../data/stadtteil-bilder';
 
 @Component({
   selector: 'app-impressum',
@@ -54,12 +53,8 @@ import { BILDER } from '../data/stadtteil-bilder';
 
         <h2>Bildnachweis</h2>
         <p>
-          Hintergrundbild der Startseite „{{ hintergrund.titel }}“ von {{ hintergrund.autor }},
-          Wikimedia Commons, <a [href]="hintergrund.lizenzUrl">{{ hintergrund.lizenz }}</a>.
-        </p>
-        <p>
           Unter „Bildnachweise“ am Seitenende finden Sie das Vereinslogo, das Foto vom Ostendplatz
-          sowie die Quellen, Urheber und Lizenzen der weiteren Fotos von Wikimedia Commons.
+          sowie die Quellen, Urheber und Lizenzen der Fotos von Wikimedia Commons.
         </p>
 
         <p class="hinweis">
@@ -120,6 +115,4 @@ import { BILDER } from '../data/stadtteil-bilder';
     `,
   ],
 })
-export class ImpressumComponent {
-  readonly hintergrund = BILDER.ostVomFernsehturm;
-}
+export class ImpressumComponent {}

@@ -1,7 +1,7 @@
 /**
  * Vorläufige Fotos aus Stuttgart-Ost von Wikimedia Commons (freie Lizenzen).
  * Verkleinerte Kopien liegen in public/bilder/. Sobald eigene Fotos vorliegen, hier austauschen.
- * Das Startseitenmotiv wird im Impressum genannt, die übrigen Fotos im Footer.
+ * Die Namensnennung erscheint im Bildnachweis im Footer – bei CC BY / CC BY-SA ist sie Pflicht.
  */
 export interface StadtteilBild {
   /** Dateiname in public/bilder/ */
@@ -44,7 +44,7 @@ export const BILDER = {
   eduardPfeifferPlatzDenkstein: bild('eduard-pfeiffer-platz-denkstein.jpg', 'Denkstein, Eduard-Pfeiffer-Platz, Stuttgart.jpg', 'Denkstein am Eduard-Pfeiffer-Platz', 'Fyrtaarn', 'CC BY-SA 4.0', 'zugeschnitten'),
 } satisfies Record<string, StadtteilBild>;
 
-export const FOOTER_BILDER = Object.values(BILDER).filter(b => b !== BILDER.ostVomFernsehturm);
+export const ALLE_BILDER: StadtteilBild[] = Object.values(BILDER);
 
 /** Pfad zur lokalen Kopie (relativ zum base href). */
 export function bildUrl(b: Pick<StadtteilBild, 'lokal'>): string {

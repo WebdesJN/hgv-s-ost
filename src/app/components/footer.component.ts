@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FOOTER_BILDER, OSTENDPLATZ, bildUrl, bildQuelle } from '../data/stadtteil-bilder';
+import { ALLE_BILDER, OSTENDPLATZ, bildUrl, bildQuelle } from '../data/stadtteil-bilder';
 
 @Component({
   selector: 'app-footer',
@@ -100,6 +100,6 @@ export class FooterComponent {
   currentYear = new Date().getFullYear();
   readonly ostendplatz = OSTENDPLATZ;
   readonly ostendplatzUrl = bildUrl(OSTENDPLATZ);
-  readonly bilder = FOOTER_BILDER;
+  readonly bilder = ALLE_BILDER;
   readonly quelle = bildQuelle;
 }
