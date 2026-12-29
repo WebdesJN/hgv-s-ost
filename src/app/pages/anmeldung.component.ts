@@ -1,6 +1,7 @@
 ﻿import { Component } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
+import { MEMBER_KATEGORIEN } from '../models/member.model';
 
 @Component({
   selector: 'app-anmeldung',
@@ -204,11 +205,22 @@ import { RouterLink } from '@angular/router';
 
             <div class="form-group">
               <label for="titel">Titel</label>
+              <input id="titel" name="titel" type="text" placeholder="z. B. Dr., Dipl.-Ing." />
+            </div>
+
             <div class="form-group">
               <label for="branche">Branche / Berufsbezeichnung</label>
               <input id="branche" name="branche" type="text" placeholder="z. B. Arzt, Elektriker, Händler" />
             </div>
-              <input id="titel" name="titel" type="text" placeholder="z. B. Dr., Dipl.-Ing." />
+
+            <div class="form-group">
+              <label for="kategorie">Kategorie</label>
+              <select id="kategorie" name="kategorie">
+                <option value="">– keine –</option>
+                @for (k of kategorien; track k) {
+                  <option [value]="k">{{ k }}</option>
+                }
+              </select>
             </div>
 
             <div class="form-group">
@@ -336,6 +348,7 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class AnmeldungComponent {
+  readonly kategorien = MEMBER_KATEGORIEN;
   submitted = false;
 
   onSubmit(event: Event): void {
@@ -358,6 +371,7 @@ export class AnmeldungComponent {
       mitgliedschaftsart: 'Mitgliedschaftsart',
       titel: 'Titel',
       branche: 'Branche / Berufsbezeichnung',
+      kategorie: 'Kategorie',
       vorname: 'Vorname',
       nachname: 'Nachname',
       firma: 'Firma',
