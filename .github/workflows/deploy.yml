@@ -32,8 +32,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Read GitHub Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build Angular
-        run: npx ng build --configuration production
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: npx ng build --configuration production --base-href="${BASE_PATH%/}/"
 
       - name: Add .nojekyll file
         run: touch dist/stuttgart-ost-hgv/browser/.nojekyll
