@@ -33,7 +33,7 @@ jobs:
         run: npm install
 
       - name: Build Angular
-        run: npx ng build --configuration production --base-href=/hgv-s-ost/
+        run: npx ng build --configuration production
 
       - name: Add .nojekyll file
         run: touch dist/stuttgart-ost-hgv/browser/.nojekyll

@@ -72,7 +72,7 @@ const KATEGORIE_ICON: Record<string, string> = {
         </div>
       </div>
       <div class="gallery">
-        @for (b of galerie; track b.datei; let i = $index) {
+        @for (b of galerie; track b.lokal; let i = $index) {
           <figure [class.big]="i === 0">
             <img [src]="url(b)" [alt]="b.titel" loading="lazy" />
             <figcaption>{{ b.titel }}</figcaption>
@@ -286,9 +286,9 @@ export class HomeComponent {
     'linear-gradient(180deg, rgba(10, 60, 56, 0.15) 0%, rgba(10, 60, 56, 0.55) 45%, rgba(8, 47, 44, 0.92) 100%), ' +
     `url("${bildUrl(BILDER.ostVomFernsehturm)}")`;
 
-  readonly galerie: StadtteilBild[] = [
+  readonly galerie: Pick<StadtteilBild, 'lokal' | 'titel'>[] = [
     BILDER.uhlandshoehe,
-    BILDER.gaisburg,
+    { lokal: 'ostendplatz.jpeg', titel: 'Ostendplatz' },
     BILDER.bergerKirche,
     BILDER.eduardPfeifferPlatzDenkstein,
     BILDER.gerokstrasse,

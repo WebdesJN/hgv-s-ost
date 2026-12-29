@@ -38,7 +38,6 @@ function bild(
 export const BILDER = {
   ostVomFernsehturm: bild('ost-vom-fernsehturm.jpg', 'Stuttgart-Ost vom Fernsehturm.jpg', 'Stuttgart-Ost vom Fernsehturm', 'Andreas Praefcke', 'CC BY 3.0'),
   uhlandshoehe: bild('uhlandshoehe-sternwarte.jpg', 'Sternenwarte Uhlandhöhe 2015-12-05.JPG', 'Sternwarte auf der Uhlandshöhe', 'Aerial video capture', 'CC BY-SA 4.0'),
-  gaisburg: bild('gaisburg.jpg', 'StgtGaisburg05.jpg', 'Gaisburg', 'Ziegler175', 'CC0'),
   bergerKirche: bild('berger-kirche.jpg', 'Berger Kirche.jpg', 'Berger Kirche', 'Giftzwerg 88', 'CC BY-SA 3.0'),
   gerokstrasse: bild('gerokstrasse.jpg', 'Stadtbahn Stuttgart Gerokstraße 3007.JPG', 'Stadtbahn an der Gerokstraße', 'Joma2411', 'CC BY-SA 4.0'),
   eduardPfeifferPlatzBrunnen: bild('eduard-pfeiffer-platz-brunnen.jpg', 'Jünglings-Brunnen, Eduard-Pfeiffer-Platz, Stuttgart.jpg', 'Jünglingsbrunnen am Eduard-Pfeiffer-Platz', 'Fyrtaarn', 'CC BY-SA 4.0'),
@@ -48,7 +47,7 @@ export const BILDER = {
 export const ALLE_BILDER: StadtteilBild[] = Object.values(BILDER);
 
 /** Pfad zur lokalen Kopie (relativ zum base href). */
-export function bildUrl(b: StadtteilBild): string {
+export function bildUrl(b: Pick<StadtteilBild, 'lokal'>): string {
   return `bilder/${b.lokal}`;
 }
 
